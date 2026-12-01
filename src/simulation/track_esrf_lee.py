@@ -96,7 +96,7 @@ def run_mbtrack2(config: dict) -> None:
 
     monitor_count = 0
     track_wake_monitor = False
-    bunch_current_ramp = np.linspace(0, bunch_current, 10_000)
+    bunch_current_ramp = np.linspace(1e-5, bunch_current, 10_000)
     stdx, stdy = mybunch.std[0], mybunch.std[2]
     try:
         for i in tqdm(range(n_turns)):

@@ -40,9 +40,9 @@ is_gpu = false
 # Simulation Script Parameters (base values)
 # =============================================================================
 [script]
-name = "/home/dockeruser/transverse_instabilities/src/simulation/track_esrf.py"
+name = "/home/dockeruser/transverse_instabilities/src/simulation/track_esrf_lee.py"
 folder = '/home/dockeruser/transverse_instabilities/data/raw/esrf_headtail/'
-n_turns = 75_000
+n_turns = 50_000
 n_macroparticles = 1_000_000
 n_bin = 100
 Qp_x = 8.0

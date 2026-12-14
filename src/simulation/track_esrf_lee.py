@@ -104,14 +104,14 @@ def run_mbtrack2(config: dict) -> None:
                 mybunch.current = bunch_current_ramp[i] if i < 10_000 else bunch_current
                 el.track(mybunch)
                 wakefield_tr.track(mybunch)
-                if (np.mean(mybunch.mean[:][0]) > 0.1 * stdx
-                    or np.mean(mybunch.mean[:][2]) > 0.1 * stdy and monitor_count < 2500):
-                    track_wake_monitor = True
-                if ((i > (n_turns - 2500)
-                    or track_wake_monitor)
-                        and monitor_count < 2500):
-                    wakepotential_monitor.track(mybunch, wakefield_tr)
-                    monitor_count += 1
+            if (np.mean(mybunch.mean[:][0]) > 0.1 * stdx
+                or np.mean(mybunch.mean[:][2]) > 0.1 * stdy and monitor_count < 2500):
+                track_wake_monitor = True
+            if ((i > (n_turns - 2500)
+                or track_wake_monitor)
+                    and monitor_count < 2500):
+                wakepotential_monitor.track(mybunch, wakefield_tr)
+                monitor_count += 1
             # else:
             #     wakefield_long.track(mybunch)
     finally:

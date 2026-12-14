@@ -220,11 +220,17 @@ def setup_rf(ring, harmonic_cavity, Vc, n_bunches, bunch_current):
     return main_rf, harmonic_rf
 
 
-def setup_dual_rf(ring, beam, harmonic_cavity, total_current, wakemodel):
+def setup_dual_rf(ring, beam, harmonic_cavity, total_current, wakemodel,
+                  hc_detune=None):
+    """Set up the main and (optionally) active harmonic cavities.
+
+    ``hc_detune`` is the harmonic-cavity detuning in Hz. If None, it is set
+    from the total current so that the bunch-lengthening ratio equals
+    ``xi_start``.
+    """
     Vc = 1.7e6
     if harmonic_cavity:
         Itot = total_current
-        HC_det = 85e3  # Use for fixed detuning or CT
         MC_det = -35e3
         xi_start = 1.18
     
@@ -251,14 +257,18 @@ def setup_dual_rf(ring, beam, harmonic_cavity, total_current, wakemodel):
                               Rs=30*31e3,
                               Q=31e3,
                               QL=31e3,
-                              detune=HC_det,
+                              detune=1e6,
                               Ncav=2)
         hrf.Vg = 0
         hrf.theta_g = 0
-        hrf.detune = HC_det
-    
-        HC_det = Itot * hrf.Rs / hrf.Q * ring.f1 / Vc * hrf.m**2 / xi_start
-        hrf.detune = HC_det
+
+        if hc_detune is None:
+            hrf.detune = (Itot * hrf.Rs / hrf.Q * ring.f1 / Vc * hrf.m**2
+                          / xi_start)
+        else:
+            hrf.detune = float(hc_detune)
+        print(f"Harmonic cavity detuning: {hrf.detune:.6g} Hz, "
+              f"tuning angle: {np.rad2deg(hrf.psi):.4g} deg")
     
         delta = 0
         delta += hrf.Vb(Itot) * np.cos(hrf.psi)

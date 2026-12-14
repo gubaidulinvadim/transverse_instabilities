@@ -67,6 +67,19 @@ class GetMonitorFilenameTest(unittest.TestCase):
             "wake_types=Wxdip-Wxquad)",
         )
 
+    def test_multi_bunch_filename_includes_hc_detune_when_set(self):
+        config = {
+            "folder": "/data/",
+            "harmonic_cavity": True,
+            "hc_detune": 85e3,
+        }
+        filename = get_monitor_filename(config, tracking_script="track_mb.py")
+        self.assertIn(",harmonic_cavity=True,hc_detune=8.500e+04,", filename)
+
+        config["harmonic_cavity"] = False
+        filename = get_monitor_filename(config, tracking_script="track_mb.py")
+        self.assertNotIn("hc_detune", filename)
+
     def test_toml_path_infers_script_and_can_include_extension(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             config_path = Path(temp_dir) / "config.toml"

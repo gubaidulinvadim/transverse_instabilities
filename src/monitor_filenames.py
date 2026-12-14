@@ -131,6 +131,12 @@ def _multi_bunch_filename(
         config,
     )
     n_bunches = int((filling_pattern != 0).sum())
+    hc_detune = config.get("hc_detune")
+    hc_detune_details = (
+        f",hc_detune={float(hc_detune):.3e}"
+        if harmonic_cavity and hc_detune is not None
+        else ""
+    )
 
     return (
         f"{folder}monitors(n_mp={n_macroparticles:.1e}"
@@ -144,6 +150,7 @@ def _multi_bunch_filename(
         f",ID_state={id_state}"
         f",include_Zlong={include_zlong}"
         f",harmonic_cavity={harmonic_cavity}"
+        f"{hc_detune_details}"
         f",feedback_tau={feedback_tau:.1e}"
         f",phi={feedback_phase:g}"
         f",sc={sc}"

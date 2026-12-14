@@ -31,6 +31,7 @@ def run_mbtrack2(config: dict) -> None:
     id_state = config.get('id_state', "open")
     include_Zlong = config.get('include_Zlong', False)
     harmonic_cavity = config.get('harmonic_cavity', False)
+    hc_detune = config.get('hc_detune', None)
     n_turns_wake = config.get('n_turns_wake', 50)
     feedback_tau = config.get('feedback_tau', 100)
     feedback_phase = config.get('feedback_phase', -90)
@@ -146,7 +147,7 @@ def run_mbtrack2(config: dict) -> None:
     )
 
     rf, hrf = setup_dual_rf(ring, beam, harmonic_cavity, total_current,
-                            wakemodel)
+                            wakemodel, hc_detune=hc_detune)
     tracking_elements = [rf, trans_map, long_map, sr, beam_monitor]
     
     if harmonic_cavity:

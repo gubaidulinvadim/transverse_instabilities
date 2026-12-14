@@ -59,12 +59,12 @@ class GetMonitorFilenameTest(unittest.TestCase):
 
         self.assertEqual(
             filename,
-            "/data/monitors(n_mp=1.0e+05,n_turns=3.0e+04,n_bin=100,"
-            "bunch_current=6.3e-03,n_bunches=32,fill_pattern=uniform,"
-            "Qp_x=1.80,Qp_y=1.40,ID_state=open,include_Zlong=False,"
-            "harmonic_cavity=False,feedback_tau=1.0e+02,"
+            "/data/mon(nmp=1.0e+05,nt=3.0e+04,nb=100,"
+            "I=6.3e-03,M=32,fill=uniform,"
+            "Qpx=1.80,Qpy=1.40,id=open,Zl=False,"
+            "HC=False,fb_tau=1.0e+02,"
             "phi=-90,sc=False,ibs=False,"
-            "wake_types=Wxdip-Wxquad)",
+            "wakes=Wxdip-Wxquad)",
         )
 
     def test_multi_bunch_filename_includes_hc_detune_when_set(self):
@@ -74,11 +74,11 @@ class GetMonitorFilenameTest(unittest.TestCase):
             "hc_detune": 85e3,
         }
         filename = get_monitor_filename(config, tracking_script="track_mb.py")
-        self.assertIn(",harmonic_cavity=True,hc_detune=8.500e+04,", filename)
+        self.assertIn(",HC=True,df=85.00k,", filename)
 
         config["harmonic_cavity"] = False
         filename = get_monitor_filename(config, tracking_script="track_mb.py")
-        self.assertNotIn("hc_detune", filename)
+        self.assertNotIn("df=", filename)
 
     def test_toml_path_infers_script_and_can_include_extension(self):
         with tempfile.TemporaryDirectory() as temp_dir:

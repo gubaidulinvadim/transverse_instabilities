@@ -133,29 +133,29 @@ def _multi_bunch_filename(
     n_bunches = int((filling_pattern != 0).sum())
     hc_detune = config.get("hc_detune")
     hc_detune_details = (
-        f",hc_detune={float(hc_detune):.3e}"
+        f",df={float(hc_detune) / 1e3:.2f}k"
         if harmonic_cavity and hc_detune is not None
         else ""
     )
 
     return (
-        f"{folder}monitors(n_mp={n_macroparticles:.1e}"
-        f",n_turns={n_turns:.1e}"
-        f",n_bin={n_bin}"
-        f",bunch_current={bunch_current:.1e}"
-        f",n_bunches={n_bunches}"
-        f",fill_pattern={fill_pattern_name}"
-        f",Qp_x={qp_x:.2f}"
-        f",Qp_y={qp_y:.2f}"
-        f",ID_state={id_state}"
-        f",include_Zlong={include_zlong}"
-        f",harmonic_cavity={harmonic_cavity}"
+        f"{folder}mon(nmp={n_macroparticles:.1e}"
+        f",nt={n_turns:.1e}"
+        f",nb={n_bin}"
+        f",I={bunch_current:.1e}"
+        f",M={n_bunches}"
+        f",fill={fill_pattern_name}"
+        f",Qpx={qp_x:.2f}"
+        f",Qpy={qp_y:.2f}"
+        f",id={id_state}"
+        f",Zl={include_zlong}"
+        f",HC={harmonic_cavity}"
         f"{hc_detune_details}"
-        f",feedback_tau={feedback_tau:.1e}"
+        f",fb_tau={feedback_tau:.1e}"
         f",phi={feedback_phase:g}"
         f",sc={sc}"
         f",ibs={ibs}"
-        f",wake_types={_wake_types_string(config)})"
+        f",wakes={_wake_types_string(config)})"
     )
 
 

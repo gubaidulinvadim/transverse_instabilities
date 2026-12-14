@@ -117,8 +117,11 @@ monitor_file = get_monitor_filename(
 )
 ```
 
-Monitor filenames label the feedback phase as `phi`; the configuration key
-remains `feedback_phase`.
+Monitor filenames use short keys for both tracking scripts, e.g.
+`mon(nmp=…,nt=…,nb=…,I=…,M=…,fill=…,Qpx=…,Qpy=…,id=…,Zl=…,HC=…,df=…,fb_tau=…,phi=…,sc=…,ibs=…,wakes=…)`,
+where `nb` is `n_bin`, `M` the number of bunches, `df` the harmonic-cavity
+detuning in kHz, and `phi` the feedback phase (configuration key
+`feedback_phase`).
 
 If `fill_pattern` is omitted, all RF buckets are filled. To distribute 32
 bunches equidistantly around the 416-bucket ring:
@@ -287,7 +290,7 @@ python submission.py --sub_mode ccrt \
 | `id_state` | Insertion device state (`open`/`close`) | `open` |
 | `include_Zlong` | Include longitudinal impedance | `False` |
 | `harmonic_cavity` | Enable harmonic cavity | `False` |
-| `hc_detune` | Active harmonic-cavity detuning in Hz (multi-bunch dual RF only); unset uses the current-dependent value giving ξ = 1.18. When set, it is added to the monitor filename | unset |
+| `hc_detune` | Active harmonic-cavity detuning in Hz (multi-bunch dual RF only); unset uses the current-dependent value giving ξ = 1.18. When set, it is added to the monitor filename as `df` in kHz | unset |
 | `feedback_tau` | Feedback damping time (turns); `0` disables feedback | `0` (single-bunch), `100` (multi-bunch) |
 | `feedback_phase` | FIR feedback phase (degrees) | `-90` |
 | `max_kick` | Maximum feedback kick (rad) | 1.6e-6 |

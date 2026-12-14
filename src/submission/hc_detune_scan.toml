@@ -31,7 +31,7 @@ server = "ccrt"
 name = "hc_detune"
 time = 86000
 n_cpu = 1
-n_tasks = 416
+n_tasks = 26
 partition = "milan"
 err_folder = "/ccc/work/cont003/soleil/gubaiduv/err/"
 out_folder = "/ccc/work/cont003/soleil/gubaiduv/out/"
@@ -51,6 +51,7 @@ id_state = 'open'
 ibs = true
 bunch_current = 0.0077
 wake_types = []
+fill_pattern = "uniform"
 n_bunches = 26
 # =============================================================================
 # Scan Parameters
